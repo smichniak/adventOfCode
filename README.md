@@ -12,6 +12,7 @@ This repository contains my solutions for [Advent of Code](https://adventofcode.
 | **2023** | Rust | 50/50⭐ 
 | **2024** | Elixir | 29/50⭐ (in progress) 
 | **2025** | TypeScript | 24/24⭐ 
+| **2026** | C++ | 0/50⭐ (in progress) 
 
 ## 📁 Project Structure
 
@@ -23,6 +24,7 @@ adventOfCode/
 ├── AOC2023/          # Rust solutions (2023)
 ├── AOC2024/          # Elixir solutions (2024)
 ├── AOC2025/          # TypeScript solutions (2025)
+├── AOC2026/          # C++ solutions (2026)
 └── README.md         # This file
 ```
 
@@ -40,6 +42,7 @@ Recent years have their own setup requirements and usage patterns. For detailed 
 - **[AOC2023 (Rust)](AOC2023/README.md)** - Cargo workspace with solution runner and boilerplate generator
 - **[AOC2024 (Elixir)](AOC2024/README.md)** - Mix project with custom tasks for development workflow
 - **[AOC2025 (TypeScript)](AOC2025/README.md)** - TypeScript project with simple runner
+- **[AOC2026 (C++)](AOC2026/README.md)** - C++23 project with CMake, CLI runner, timing and example tests
 
 ## 🎯 About Advent of Code
 
