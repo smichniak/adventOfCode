@@ -84,8 +84,8 @@ std::optional<aoc::Options> parse_args(int argc, char** argv) {
             return fail("`aoc new` requires a day number, e.g. `aoc new 3`");
         if (!parse_int(argv[2], opts.day))
             return fail("invalid day: " + std::string(argv[2]));
-        if (opts.day < 1 || opts.day > 25)
-            return fail("day must be between 1 and 25");
+        if (opts.day < 1 || opts.day > 12)
+            return fail("day must be between 1 and 12");
         for (int i = 3; i < argc; ++i) {
             if (argv[i] == "--overwrite"sv) {
                 opts.overwrite = true;
@@ -100,8 +100,8 @@ std::optional<aoc::Options> parse_args(int argc, char** argv) {
     int day = 0;
     if (!parse_int(cmd, day))
         return fail("unknown command: " + std::string(cmd));
-    if (day < 1 || day > 25)
-        return fail("day must be between 1 and 25");
+    if (day < 1 || day > 12)
+        return fail("day must be between 1 and 12");
     opts.day = day;
     opts.command = aoc::Command::Run;
 

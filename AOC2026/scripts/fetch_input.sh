@@ -26,7 +26,7 @@ FORCE=0
 case "$DAY" in
 '' | *[!0-9]*) usage ;;
 esac
-[ "$DAY" -ge 1 ] && [ "$DAY" -le 25 ] || usage
+[ "$DAY" -ge 1 ] && [ "$DAY" -le 12 ] || usage
 
 YEAR=2026
 PAD="$(printf '%02d' "$DAY")"
