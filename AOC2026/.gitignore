@@ -1,0 +1,16 @@
+# Real puzzle inputs are user-specific and copyrighted by the AoC author -
+# never commit them (https://adventofcode.com/faq/legal).
+input/*
+!input/.gitkeep
+
+# Build directory
+build/
+
+# Session cookie helpers
+.aoc_session
+
+.idea/
+
+.env
+
+.cache/

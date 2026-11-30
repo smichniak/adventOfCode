@@ -1,0 +1,8 @@
+# One code style for the whole AOC2026 tree (clangd/clang-format).
+# 4-space indent matches the house style of the other AoC years.
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 120
+PointerAlignment: Left
+DerivePointerAlignment: false
+IndentCaseLabels: true
