@@ -10,6 +10,7 @@ build/
 .aoc_session
 
 .idea/
+.vscode/
 
 .env
 

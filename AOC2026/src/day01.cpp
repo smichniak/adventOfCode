@@ -1,5 +1,5 @@
 // Advent of Code 2026 - Day 01
-// https://adventofcode.com/2026/day/01
+// https://adventofcode.com/2026/day/1
 //
 // - parse() turns the raw input text into whatever structure you need.
 // - part1() / part2() return the answer (any number type or a string).
@@ -9,7 +9,10 @@
 #include "aoc/tests.h"
 #include "aoc/utils.h"
 
+#include <algorithm>
+#include <iterator>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 using namespace aoc;
@@ -19,39 +22,89 @@ namespace {
 struct Day01 : Day<Day01> {
     static constexpr int DAY = 01;
 
-    using Input = std::vector<std::string>;
+    using Input = std::vector<std::int64_t>;
+    using FreqIdVec = std::vector<std::pair<std::int64_t, std::int64_t>>;
 
-    Input parse(const std::string& text) const { return lines(text); }
+    Input parse(const std::string& text) const { return to_ints(lines(text)); }
 
-    std::string part1(const Input& input) const {
-        return "TODO"; // e.g. to_display(...)
+    FreqIdVec sorted_freq_id(const Input& input) const {
+        std::unordered_map<std::int64_t, std::int64_t> freq_by_id;
+        for (const auto& x : input) {
+            freq_by_id[x]++;
+        }
+        FreqIdVec id_by_freq;
+        for (const auto& [id, freq] : freq_by_id) {
+            id_by_freq.push_back({freq, id});
+        }
+        std::ranges::sort(id_by_freq);
+        return id_by_freq;
     }
 
-    std::string part2(const Input& input) const { return "TODO"; }
+    std::string part1(const Input& input) const {
+        FreqIdVec freq_id = sorted_freq_id(input);
+        auto last = freq_id.rbegin();
+        std::int64_t id1 = last->second;
+        std::int64_t id2 = std::next(last)->second;
+        std::int64_t id3 = std::next(std::next(last))->second;
 
-    // Uncomment if part 2 parses the input differently than part 1:
-    // Input parse2(const std::string& text) const { return parse(text); }
+        return to_display(id1 * id2 * id3);
+    }
+
+    std::string part2(const Input& input) const {
+        FreqIdVec freq_id = sorted_freq_id(input);
+        auto first = freq_id.begin();
+        std::int64_t id1 = first->second;
+        std::int64_t id2 = std::next(first)->second;
+        std::int64_t id3 = std::next(std::next(first))->second;
+
+        return to_display(id1 * id2 * id3);
+    }
 };
 
-// Example-based tests, declared at namespace scope (one line each, no
-// separators). Paste the examples straight from the puzzle page into the raw
-// string literals (R"(...)"), one per part, or as many as you need. For very
-// long examples use AOC_TEST_FILE, and to test a helper function instead of
-// a full part use AOC_TEST_FN:
-//
-// AOC_TEST(01, "part1-example", 1, "142", R"(
-// 1abc2
-// pqr3stu8vwx
-// treb7uchet
-// )");
-//
-// AOC_TEST(01, "part2-example", 2, "281", R"(
-// two1nine
-// eightwothree
-// )");
-//
-// AOC_TEST_FILE(01, "part1-big", 1, "55123", "tests/data/day01-big.in");
-// AOC_TEST_FN(01, "to-int", [](const std::string& s) { return to_display(to_int(s)); }, "12", "12");
+AOC_TEST(01, "part1-example", 1, "186276", R"(57
+57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76)");
+
+AOC_TEST(01, "part2-example", 2, "193050",
+         R"(57
+57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76)");
 
 } // namespace
 
