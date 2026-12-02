@@ -12,6 +12,7 @@
 #include <cstdint>
 #include <string>
 #include <unordered_map>
+
 using namespace aoc;
 
 namespace {
@@ -19,27 +20,21 @@ namespace {
 struct Day02 : Day<Day02> {
     static constexpr int DAY = 02;
 
-    static constexpr int MODULO = 6;
-
     using Input = std::string_view;
 
     Input parse(const std::string& text) const { return trim(text); }
 
     std::string part1(const Input& input) const {
-        std::unordered_map<char, int> color_indices = {{'r', 0}, {'o', 1}, {'y', 2}, {'g', 3}, {'b', 4}, {'v', 5}};
+        std::unordered_map<char, int> const color_indices = {{'r', 0}, {'o', 1}, {'y', 2},
+                                                             {'g', 3}, {'b', 4}, {'v', 5}};
+        int const modulo = color_indices.size();
 
-        int distance = 0;
-        int current_index = 0;
+        int index = 0;
         for (char const& c : input) {
-            int travel = (color_indices[c] - current_index % MODULO) % MODULO;
-            if (travel <= 0) {
-                travel += MODULO;
-            }
-            distance += travel;
-            current_index += travel;
+            index += (color_indices.at(c) - index % modulo + modulo - 1) % modulo + 1;
         }
 
-        return to_display(distance);
+        return to_display(index);
     }
 
     std::string part2(const Input& input) const {
@@ -49,7 +44,7 @@ struct Day02 : Day<Day02> {
         }
 
         auto color_order = std::string("rvbgyo");
-        auto new_input = std::string("");
+        std::string new_input;
         for (char const& color : color_order) {
             new_input += std::string(counts[color], color);
         }
