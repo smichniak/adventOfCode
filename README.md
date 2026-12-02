@@ -12,7 +12,7 @@ This repository contains my solutions for [Advent of Code](https://adventofcode.
 | **2023** | Rust | 50/50⭐ 
 | **2024** | Elixir | 29/50⭐ (in progress) 
 | **2025** | TypeScript | 24/24⭐ 
-| **2026** | C++ | 2/24⭐ (in progress) 
+| **2026** | C++ | 4/24⭐ (in progress) 
 
 ## 📁 Project Structure
 
